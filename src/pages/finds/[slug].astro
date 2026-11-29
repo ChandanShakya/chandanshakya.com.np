@@ -43,7 +43,7 @@ const breadcrumb = {
     <a class="open" href={target} target="_blank" rel="noopener noreferrer">
       {thumb && (
         <span class="thumb">
-          <img src={thumb} width="480" height="360" alt="" decoding="async" />
+          <img src={thumb} width="480" height="360" alt="" fetchpriority="high" decoding="async" />
         </span>
       )}
       <span class="btn">{kind === 'video' ? 'Watch' : 'Open'} on {host} ↗</span>

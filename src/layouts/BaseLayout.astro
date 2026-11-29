@@ -41,7 +41,9 @@ const { title, description, type = 'website' } = Astro.props;
             "eagerness": "eager"
           },
           { "where": { "href_matches": "/projects/*/" }, "eagerness": "conservative" },
-          { "where": { "href_matches": "/blog/*/" }, "eagerness": "conservative" }
+          { "where": { "href_matches": "/blog/*/" }, "eagerness": "conservative" },
+          { "where": { "href_matches": "/photography/*/" }, "eagerness": "conservative" },
+          { "where": { "href_matches": "/finds/*/" }, "eagerness": "conservative" }
         ]
       }
     </script>
