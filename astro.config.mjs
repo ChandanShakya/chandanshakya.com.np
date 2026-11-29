@@ -5,7 +5,10 @@ import { readFileSync } from 'node:fs';
 export default defineConfig({
   site: 'https://chandanshakya.com.np',
   trailingSlash: 'always',
-  prefetch: false,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'load',
+  },
   build: {
     inlineStylesheets: 'always',
   },

@@ -36,6 +36,10 @@ const { title, description, type = 'website' } = Astro.props;
     <script type="speculationrules">
       {
         "prerender": [
+          {
+            "urls": ["/", "/projects/", "/blog/", "/photography/", "/finds/", "/about/", "/archive/"],
+            "eagerness": "eager"
+          },
           { "where": { "href_matches": "/projects/*/" }, "eagerness": "conservative" },
           { "where": { "href_matches": "/blog/*/" }, "eagerness": "conservative" }
         ]
