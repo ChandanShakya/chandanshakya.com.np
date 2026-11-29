@@ -193,6 +193,10 @@ ul.plain li:has(> .commit-badge) {
   flex-wrap: nowrap;
   column-gap: 0.5rem;
 }
+
+/* Projects filter toggles [hidden] on items; the flex rule above would
+   override the UA [hidden] display:none, so reinforce it here. */
+#projects-list > li[hidden] { display: none; }
 ul.plain li:has(> .commit-badge) > a {
   flex: 0 1 auto;
   min-width: 0;
