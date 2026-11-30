@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'load',
+    defaultStrategy: 'viewport',
   },
   build: {
     inlineStylesheets: 'always',
