@@ -40,10 +40,16 @@ const { title, description, type = 'website' } = Astro.props;
             "urls": ["/", "/projects/", "/blog/", "/photography/", "/finds/", "/about/", "/archive/"],
             "eagerness": "eager"
           },
-          { "where": { "href_matches": "/projects/*/" }, "eagerness": "conservative" },
-          { "where": { "href_matches": "/blog/*/" }, "eagerness": "conservative" },
-          { "where": { "href_matches": "/photography/*/" }, "eagerness": "conservative" },
-          { "where": { "href_matches": "/finds/*/" }, "eagerness": "conservative" }
+          { "where": { "href_matches": "/projects/*/" }, "eagerness": "moderate" },
+          { "where": { "href_matches": "/blog/*/" }, "eagerness": "moderate" },
+          { "where": { "href_matches": "/photography/*/" }, "eagerness": "moderate" },
+          { "where": { "href_matches": "/finds/*/" }, "eagerness": "moderate" }
+        ],
+        "prefetch": [
+          { "where": { "href_matches": "/projects/*/" }, "eagerness": "eager" },
+          { "where": { "href_matches": "/blog/*/" }, "eagerness": "eager" },
+          { "where": { "href_matches": "/photography/*/" }, "eagerness": "eager" },
+          { "where": { "href_matches": "/finds/*/" }, "eagerness": "eager" }
         ]
       }
     </script>
