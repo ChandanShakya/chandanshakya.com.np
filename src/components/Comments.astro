@@ -2,9 +2,12 @@
 import { DISQUS_SHORTNAME } from '../lib/constants';
 ---
 
+<link rel="preconnect" href="https://disqus.com" />
+<link rel="preconnect" href="https://c.disquscdn.com" crossorigin />
+<link rel="preconnect" href={`https://${DISQUS_SHORTNAME}.disqus.com`} />
 <hr />
 <h2>Comments</h2>
-<div id="disqus_thread" data-shortname={DISQUS_SHORTNAME}><p class="meta">Loading comments…</p></div>
+<div id="disqus_thread" data-shortname={DISQUS_SHORTNAME} style="min-height: 320px"><p class="meta">Loading comments…</p></div>
 <script is:inline>
   (function () {
     var thread = document.getElementById('disqus_thread');
@@ -19,7 +22,7 @@ import { DISQUS_SHORTNAME } from '../lib/constants';
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { obs.disconnect(); load(); }
-      }, { rootMargin: '400px' });
+      }, { rootMargin: '1000px' });
       obs.observe(thread);
     } else { load(); }
   })();

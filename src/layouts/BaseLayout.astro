@@ -21,6 +21,14 @@ const { title, description, type = 'website' } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <link rel="prefetch" href="/" />
+    <link rel="prefetch" href="/projects/" />
+    <link rel="prefetch" href="/blog/" />
+    <link rel="prefetch" href="/photography/" />
+    <link rel="prefetch" href="/finds/" />
+    <link rel="prefetch" href="/about/" />
+    <link rel="prefetch" href="/archive/" />
     <SEO title={title} description={description} type={type} />
     <style is:inline set:html={globalCss} />
     <script is:inline>
