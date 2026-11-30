@@ -1,9 +1,5 @@
 /* Brutalist, no-framework styles. System fonts only, zero webfont downloads. */
 
-@view-transition {
-  navigation: auto;
-}
-
 :root {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --border-width: 3px;
