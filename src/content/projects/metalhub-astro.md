@@ -5,7 +5,7 @@ date: 2026-06-23
 category: "Astro"
 link: "https://github.com/ChandanShakya/metalhub-astro"
 client: "Public"
-commits: 80
+commits: 88
 live:
   - label: "Live site"
     url: "https://metalhub.com.np"

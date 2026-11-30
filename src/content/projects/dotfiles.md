@@ -5,5 +5,5 @@ date: 2022-09-01
 category: "Shell, Dotfiles"
 link: "https://github.com/ChandanShakya/dotfiles"
 client: "Public"
-commits: 32
+commits: 37
 ---

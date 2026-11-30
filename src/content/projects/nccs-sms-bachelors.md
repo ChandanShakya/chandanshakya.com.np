@@ -5,7 +5,7 @@ date: 2025-08-13
 category: "PHP, Laravel"
 link: "https://github.com/NCCSSoftware/sms-bachelors"
 client: "NCCS"
-commits: 2070
+commits: 2072
 live:
   - label: "Live site"
     url: "https://portal.nccs.edu.np:85/"
