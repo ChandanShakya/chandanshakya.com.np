@@ -23,8 +23,6 @@ export const SOCIAL_LINKS = [
   { title: 'Stack Overflow', url: 'https://stackoverflow.com/users/18991653/zxy-cc-3ag13' },
   { title: 'GitHub', url: 'https://github.com/ChandanShakya' },
   { title: 'LinkedIn', url: 'https://linkedin.com/in/ChandanShakya' },
-  { title: 'Facebook', url: 'https://www.facebook.com/Chandan.UwU' },
-  { title: 'Instagram', url: 'https://www.instagram.com/_chandanshakya/' },
 ];
 
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgeqorqq';
