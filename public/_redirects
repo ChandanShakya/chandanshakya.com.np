@@ -9,3 +9,9 @@
 /ten-things-i-hate-about-you      /blog/2022-09-13-ten-things-i-hate-about-you/      301
 /welcome-to-my-blog               /blog/2022-09-10-welcome-to-my-blog/               301
 /sitemap.xml  /sitemap-index.xml  301
+
+# Old standalone pages -> homepage sections
+/about   /#about   301
+/about/  /#about   301
+/contact  /#contact  301
+/contact/ /#contact  301
