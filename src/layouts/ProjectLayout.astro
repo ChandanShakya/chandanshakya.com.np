@@ -11,9 +11,10 @@ interface Props {
   link: string;
   client: string;
   updated?: Date;
+  live?: { label: string; url: string }[];
 }
 
-const { title, description, date, category, link, client, updated } = Astro.props;
+const { title, description, date, category, link, client, updated, live } = Astro.props;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -51,6 +52,15 @@ const breadcrumb = {
     <div class="prose">
       <p>{description}</p>
     </div>
+    {live && live.length > 0 && (
+      <p>
+        {live.map((entry) => (
+          <a class="btn" href={entry.url} target="_blank" rel="noopener noreferrer">
+            {entry.label === 'Live site' ? 'View live' : entry.label} →
+          </a>
+        ))}
+      </p>
+    )}
     {link && (
       <p><a class="btn" href={link} target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
     )}
