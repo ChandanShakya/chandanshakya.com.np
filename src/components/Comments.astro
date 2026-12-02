@@ -12,19 +12,30 @@ import { DISQUS_SHORTNAME } from '../lib/constants';
   (function () {
     var thread = document.getElementById('disqus_thread');
     if (!thread) return;
+    var loaded = false;
+    var obs = null;
     function load() {
+      if (loaded) return;
+      loaded = true;
+      if (obs) obs.disconnect();
       var s = document.createElement('script');
       s.src = 'https://' + thread.getAttribute('data-shortname') + '.disqus.com/embed.js';
       s.async = true;
       s.setAttribute('data-timestamp', Date.now());
       document.body.appendChild(s);
     }
+    // Load on whichever comes first: the reader scrolling near the comments,
+    // or 5 seconds after the page loads (background preload, so comments are
+    // already rendered by the time the reader gets there).
     if ('IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { obs.disconnect(); load(); }
+      obs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { load(); }
       }, { rootMargin: '1000px' });
       obs.observe(thread);
-    } else { load(); }
+    }
+    function armTimer() { setTimeout(load, 5000); }
+    if (document.readyState === 'complete') { armTimer(); }
+    else { window.addEventListener('load', armTimer); }
   })();
 </script>
 <noscript>Please enable JavaScript to view comments.</noscript>
