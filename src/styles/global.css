@@ -75,6 +75,12 @@ h1, h2, h3, h4 {
   letter-spacing: 0.02em;
   text-align: left;
 }
+/* Explicit type scale (was browser defaults, inconsistent across page types) */
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+article h1 { text-wrap: balance; }
 
 .card { border: var(--border-width) solid var(--border); box-shadow: var(--shadow); padding: 1.25rem 1.25rem 1.4rem; margin: 2rem 0; }
 .card > :first-child { margin-top: 0; }
@@ -96,10 +102,11 @@ a.btn:visited { color: var(--bg); }
 .hero p { margin: 0.4rem 0; }
 .site-header { border-bottom: var(--border-width) solid var(--border); background: var(--bg); }
 .site-header .wrap { display: flex; align-items: center; gap: 0 1rem; padding-top: 0.4rem; padding-bottom: 0.4rem; }
-.site-title { font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; color: var(--fg); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.site-title { font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; color: var(--fg); text-decoration: none; margin-right: auto; white-space: nowrap; padding: 0.5rem 0; }
 .site-nav { display: flex; gap: 0 1rem; align-items: center; font-size: 0.95rem; }
+.site-nav a { padding: 0.5rem 0.25rem; }
 .site-nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
-#theme-toggle { font: inherit; font-size: 0.9rem; line-height: 1; background: var(--bg); color: var(--fg); border: 2px solid var(--border); box-shadow: 2px 2px 0 var(--border); padding: 0.25rem 0.5rem; cursor: pointer; text-transform: none; }
+#theme-toggle { font: inherit; font-size: 0.9rem; line-height: 1; background: var(--bg); color: var(--fg); border: 2px solid var(--border); box-shadow: 2px 2px 0 var(--border); width: 2.25rem; height: 2.25rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-transform: none; }
 #theme-toggle:hover { background: var(--fg); color: var(--bg); }
 @media (max-width: 560px) {
   .site-header .wrap { flex-wrap: wrap; }
@@ -144,15 +151,17 @@ button:hover, .btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0
   background: var(--panel);
   border: 2px solid var(--border);
   box-shadow: 2px 2px 0 var(--border);
-  padding: 0.05rem 0.45rem;
+  padding: 0.3rem 0.5rem;
   margin-left: 0.5rem;
   vertical-align: middle;
   white-space: nowrap;
 }
+/* Link badges (live-site links) need a real tap target */
+.commit-badge:has(> a) { display: inline-flex; align-items: center; min-height: 2rem; }
 
 /* Filter buttons (projects page, tiny progressive-enhancement JS) */
 .filter-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 1rem; }
-.filter-btn { background: var(--bg); color: var(--fg); padding: 0.35rem 0.6rem; min-height: 2.25rem; min-width: 2.25rem; font-size: 0.75rem; box-shadow: 2px 2px 0 var(--border); }
+.filter-btn { background: var(--bg); color: var(--fg); padding: 0.35rem 0.6rem; min-height: 2.5rem; min-width: 2.5rem; font-size: 0.75rem; box-shadow: 2px 2px 0 var(--border); }
 .filter-btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 /* Compact filter toolbar (photography, finds) */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin: 0.5rem 0 1rem; }
@@ -211,10 +220,22 @@ ul.plain li:has(> .commit-badge) > .meta + .commit-badge {
   margin-left: auto;
 }
 
-/* Hero buttons right-aligned */
+/* Mobile: project rows wrap — title + badge on line 1, category full-width
+   below; titles must never split mid-word. */
+@media (max-width: 560px) {
+  ul.plain li:has(> .commit-badge) { flex-wrap: wrap; }
+  ul.plain li:has(> .commit-badge) > .meta { flex-basis: 100%; order: 3; }
+  ul.plain li:has(> .commit-badge) > a { overflow-wrap: normal; }
+  .filter-row .filter-btn { flex: 1 1 auto; }
+  .toolbar .seg + .seg { border-left: none; padding-left: 0; }
+  .social-row { gap: 0.25rem 0.6rem; }
+  .prose pre { box-shadow: inset -14px 0 10px -10px rgba(127, 127, 127, 0.45); }
+}
+
+/* Hero buttons follow the left-aligned reading flow */
 .hero p:has(> .btn) {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 0.5rem;
   flex-wrap: wrap;
 }

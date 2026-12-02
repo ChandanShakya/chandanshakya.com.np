@@ -43,7 +43,7 @@
       var view = '12m';
       var tip = document.getElementById('chart-tip');
       var lastFrame = null;
-      var SW = ['#2563eb', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#65a30d'];
+      var SW = ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#D55E00', '#F0E442', '#808080'];
 
       function f(n) { return (Math.round(n * 10) / 10).toString(); }
       function xPos(j, m) {

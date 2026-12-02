@@ -87,7 +87,7 @@ const jsonLd = {
             )}
             <span class="find-body">
               <span class="kicker">
-                {kindLabel[find.data.kind]} · {host(find.data.url)} ·
+                {kindLabel[find.data.kind]} · {host(find.data.url)}{' · '}
                 <time datetime={find.data.date.toISOString()}>{formatDate(find.data.date)}</time>
               </span>
               <strong class="find-title">{find.data.title}</strong>
@@ -152,9 +152,8 @@ const jsonLd = {
       display: grid;
       gap: 0.75rem;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-      align-items: start;
     }
-    .find { border: var(--border-width) solid var(--border); box-shadow: var(--shadow); background: var(--bg); }
+    .find { border: var(--border-width) solid var(--border); box-shadow: var(--shadow); background: var(--bg); display: flex; flex-direction: column; }
     .find[hidden] { display: none; }
     .find-link { display: block; color: inherit; text-decoration: none; }
     .find-link:hover .find-title, .find-link:focus-visible .find-title { text-decoration: underline; }
@@ -179,9 +178,9 @@ const jsonLd = {
       margin-top: 0.3rem; color: var(--muted); font-size: 0.85rem; line-height: 1.4;
     }
     .find-title { overflow-wrap: anywhere; }
-    .find-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0; padding: 0 0.6rem 0.5rem; }
+    .find-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: auto 0 0; padding: 0 0.6rem 0.5rem; }
     .find-tags { color: var(--muted); font-size: 0.75rem; }
-    .find-ext { margin-left: auto; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; white-space: nowrap; text-decoration: none; background: var(--fg); color: var(--bg); border: 2px solid var(--border); box-shadow: 2px 2px 0 var(--border); padding: 0.25rem 0.6rem; }
+    .find-ext { margin-left: auto; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; white-space: nowrap; text-decoration: none; background: var(--fg); color: var(--bg); border: 2px solid var(--border); box-shadow: 2px 2px 0 var(--border); padding: 0.45rem 0.7rem; }
     .find-ext:visited { color: var(--bg); }
     .empty-state { color: var(--muted); }
   </style>

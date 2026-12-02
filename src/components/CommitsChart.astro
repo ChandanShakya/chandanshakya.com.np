@@ -518,6 +518,7 @@ if (hasHistory) {
     text-transform: uppercase;
     letter-spacing: 0.02em;
     padding: 0.4rem 0.6rem;
+    min-height: 2.5rem;
     cursor: pointer;
     border-radius: 0;
     box-sizing: border-box;
@@ -593,24 +594,25 @@ if (hasHistory) {
     text-transform: uppercase;
   }
   :global(.area-plot .area) { stroke: var(--border); stroke-width: 1.5; }
-  :global(.area-plot .area-0) { fill: #2563eb; }
-  :global(.area-plot .area-1) { fill: #dc2626; }
-  :global(.area-plot .area-2) { fill: #16a34a; }
-  :global(.area-plot .area-3) { fill: #d97706; }
-  :global(.area-plot .area-4) { fill: #7c3aed; }
-  :global(.area-plot .area-5) { fill: #0891b2; }
-  :global(.area-plot .area-6) { fill: #db2777; }
-  :global(.area-plot .area-7) { fill: #65a30d; }
+  /* Okabe-Ito colorblind-safe palette (no red/green pairing) */
+  :global(.area-plot .area-0) { fill: #0072B2; }
+  :global(.area-plot .area-1) { fill: #E69F00; }
+  :global(.area-plot .area-2) { fill: #009E73; }
+  :global(.area-plot .area-3) { fill: #CC79A7; }
+  :global(.area-plot .area-4) { fill: #56B4E9; }
+  :global(.area-plot .area-5) { fill: #D55E00; }
+  :global(.area-plot .area-6) { fill: #F0E442; }
+  :global(.area-plot .area-7) { fill: #808080; }
   :global(.area-plot .area-8) { fill: var(--muted); fill-opacity: 0.55; }
   :global(.area-plot .dot) { stroke: var(--border); stroke-width: 1.5; }
-  :global(.area-plot .dot-0) { fill: #2563eb; }
-  :global(.area-plot .dot-1) { fill: #dc2626; }
-  :global(.area-plot .dot-2) { fill: #16a34a; }
-  :global(.area-plot .dot-3) { fill: #d97706; }
-  :global(.area-plot .dot-4) { fill: #7c3aed; }
-  :global(.area-plot .dot-5) { fill: #0891b2; }
-  :global(.area-plot .dot-6) { fill: #db2777; }
-  :global(.area-plot .dot-7) { fill: #65a30d; }
+  :global(.area-plot .dot-0) { fill: #0072B2; }
+  :global(.area-plot .dot-1) { fill: #E69F00; }
+  :global(.area-plot .dot-2) { fill: #009E73; }
+  :global(.area-plot .dot-3) { fill: #CC79A7; }
+  :global(.area-plot .dot-4) { fill: #56B4E9; }
+  :global(.area-plot .dot-5) { fill: #D55E00; }
+  :global(.area-plot .dot-6) { fill: #F0E442; }
+  :global(.area-plot .dot-7) { fill: #808080; }
   :global(.area-plot .dot-8) { fill: var(--muted); }
   .y-note { margin-top: 0; }
 
@@ -686,6 +688,7 @@ if (hasHistory) {
     text-transform: uppercase;
     letter-spacing: 0.02em;
     padding: 0.4rem 0.6rem;
+    min-height: 2.5rem;
     cursor: pointer;
     border-radius: 0;
     box-sizing: border-box;
@@ -713,14 +716,14 @@ if (hasHistory) {
     border: 2px solid var(--border);
     flex-shrink: 0;
   }
-  .legend-swatch.seg-0 { background: #2563eb; }
-  .legend-swatch.seg-1 { background: #dc2626; }
-  .legend-swatch.seg-2 { background: #16a34a; }
-  .legend-swatch.seg-3 { background: #d97706; }
-  .legend-swatch.seg-4 { background: #7c3aed; }
-  .legend-swatch.seg-5 { background: #0891b2; }
-  .legend-swatch.seg-6 { background: #db2777; }
-  .legend-swatch.seg-7 { background: #65a30d; }
+  .legend-swatch.seg-0 { background: #0072B2; }
+  .legend-swatch.seg-1 { background: #E69F00; }
+  .legend-swatch.seg-2 { background: #009E73; }
+  .legend-swatch.seg-3 { background: #CC79A7; }
+  .legend-swatch.seg-4 { background: #56B4E9; }
+  .legend-swatch.seg-5 { background: #D55E00; }
+  .legend-swatch.seg-6 { background: #F0E442; }
+  .legend-swatch.seg-7 { background: #808080; }
   .legend-swatch.seg-8 { background: var(--muted); }
   .legend-btn[aria-pressed="false"] { opacity: 0.45; }
   .legend-btn[aria-pressed="false"] .legend-swatch { background: transparent; }
@@ -728,6 +731,7 @@ if (hasHistory) {
   @media (max-width: 560px) {
     .legend-label { white-space: normal; overflow: visible; text-overflow: clip; }
     .bar-name { white-space: normal; overflow: visible; text-overflow: clip; }
+    .range-btn { flex: 1; }
   }
 
   @media (prefers-reduced-motion: reduce) {
