@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../../lib/constants';
-import { formatDate, sortDesc } from '../../lib/utils';
+import { formatDate, readingTime, sortDesc } from '../../lib/utils';
 
 const posts = sortDesc(await getCollection('blog'), (post) => post.data.date.valueOf());
 
@@ -27,16 +27,42 @@ const jsonLd = {
 <BaseLayout title="Blog" description="Technical articles by Chandan Shakya on Laravel, Livewire and PHP — practical guides, coding standards, and lessons from real projects in Kathmandu.">
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <PageHead title="Blog" meta={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`} />
-  <ul class="plain">
+  <p class="meta"><a href="/rss.xml">Subscribe via RSS</a></p>
+  <p id="tag-note" class="meta" hidden>
+    <span id="tag-note-text"></span> · <a href="/blog/">Show all</a>
+  </p>
+  <ul class="plain" id="post-list">
     {posts.map((post) => (
-      <li>
+      <li data-tags={post.data.tags.join('|')}>
         <a href={`/blog/${post.id}/`}>{post.data.title}</a>
         <div class="meta">
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-          {` — ${post.data.tags.join(', ')}`}
+          {' '}· {readingTime(post.body ?? '')} min read
+          {post.data.tags.length > 0 && (
+            <> — {post.data.tags.map((tag, i) => (
+              <>{i > 0 && ', '}<a href={`/blog/?tag=${encodeURIComponent(tag)}`}>{tag}</a></>
+            ))}</>
+          )}
         </div>
         <p>{post.data.description}</p>
       </li>
     ))}
   </ul>
+
+  <script is:inline>
+    (function () {
+      var tag = new URLSearchParams(location.search).get('tag');
+      if (!tag) return;
+      var shown = 0;
+      document.querySelectorAll('#post-list > li').forEach(function (li) {
+        var ok = (li.getAttribute('data-tags') || '').split('|').indexOf(tag) !== -1;
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      var note = document.getElementById('tag-note');
+      note.hidden = false;
+      document.getElementById('tag-note-text').textContent =
+        shown === 0 ? 'No posts tagged ' + tag : 'Showing posts tagged ' + tag;
+    })();
+  </script>
 </BaseLayout>

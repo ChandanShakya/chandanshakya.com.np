@@ -4,15 +4,25 @@ import { formatDate, person } from '../lib/utils';
 import { SITE } from '../lib/constants';
 import Comments from '../components/Comments.astro';
 
+interface PostLink {
+  id: string;
+  title: string;
+}
+
 interface Props {
   title: string;
   description: string;
   date: Date;
   updated?: Date;
   tags: string[];
+  toc?: { depth: number; slug: string; text: string }[];
+  readingMinutes?: number;
+  newer?: PostLink;
+  older?: PostLink;
+  related?: (PostLink & { date: Date })[];
 }
 
-const { title, description, date, updated, tags } = Astro.props;
+const { title, description, date, updated, tags, toc = [], readingMinutes, newer, older, related = [] } = Astro.props;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -47,13 +57,62 @@ const breadcrumb = {
     <h1>{title}</h1>
     <p class="meta">
       <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      {` — ${tags.join(', ')}`}
+      {updated && (
+        <> · Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>
+      )}
+      {readingMinutes && <> · {readingMinutes} min read</>}
+      {tags.length > 0 && (
+        <> — {tags.map((tag, i) => (
+          <>{i > 0 && ', '}<a href={`/blog/?tag=${encodeURIComponent(tag)}`}>{tag}</a></>
+        ))}</>
+      )}
     </p>
+    {toc.length >= 4 && (
+      <details class="toc">
+        <summary>Contents</summary>
+        <ul>
+          {toc.map((h) => (
+            <li class={h.depth === 3 ? 'toc-sub' : undefined}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
     <div class="prose">
       <slot />
     </div>
+    {related.length > 0 && (
+      <section>
+        <h2>More like this</h2>
+        <ul class="plain">
+          {related.map((p) => (
+            <li>
+              <a href={`/blog/${p.id}/`}>{p.title}</a>
+              <span class="meta">{' '}— <time datetime={p.date.toISOString()}>{formatDate(p.date)}</time></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {(older || newer) && (
+      <nav class="post-nav" aria-label="More posts">
+        {older && <a href={`/blog/${older.id}/`}>← {older.title}</a>}
+        {newer && <a class="post-nav-next" href={`/blog/${newer.id}/`}>{newer.title} →</a>}
+      </nav>
+    )}
     <footer>
       <Comments />
     </footer>
   </article>
+
+  <style>
+    .toc { border: 2px solid var(--border); padding: 0.75rem 1rem; margin: 1.5rem 0; }
+    .toc summary { cursor: pointer; font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+    .toc ul { list-style: square; padding-left: 1.25rem; margin: 0.5rem 0 0; }
+    .toc li { margin-bottom: 0.25rem; }
+    .toc .toc-sub { margin-left: 1rem; list-style: none; }
+    .post-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; margin: 2rem 0 0; }
+    .post-nav-next { margin-left: auto; text-align: right; }
+  </style>
 </BaseLayout>

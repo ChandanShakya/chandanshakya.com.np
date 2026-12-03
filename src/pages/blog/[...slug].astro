@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
+import { readingTime, sortDesc } from '../../lib/utils';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -11,9 +12,30 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const posts = sortDesc(await getCollection('blog'), (p) => p.data.date.valueOf());
+const idx = posts.findIndex((p) => p.id === post.id);
+const newer = idx > 0 ? posts[idx - 1] : undefined;
+const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
+
+const related = posts
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({ p, score: p.data.tags.filter((t) => post.data.tags.includes(t)).length }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score || b.p.data.date.valueOf() - a.p.data.date.valueOf())
+  .slice(0, 3)
+  .map((x) => x.p);
 ---
 
-<PostLayout {...post.data}>
+<PostLayout
+  {...post.data}
+  toc={toc}
+  readingMinutes={readingTime(post.body ?? '')}
+  newer={newer && { id: newer.id, title: newer.data.title }}
+  older={older && { id: older.id, title: older.data.title }}
+  related={related.map((p) => ({ id: p.id, title: p.data.title, date: p.data.date }))}
+>
   <Content />
 </PostLayout>
