@@ -44,8 +44,9 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <PageHead title="Finds" meta={`${finds.length} ${finds.length === 1 ? 'find' : 'finds'}`} />
+  <p>Things I found on the internet that were worth my time — and why.</p>
 
-  {(kinds.length > 1 || tags.length > 0) && (
+  {finds.length >= 6 && (kinds.length > 1 || tags.length > 0) && (
     <div class="toolbar">
       {kinds.length > 1 && (
         <div class="seg" role="group" aria-label="Filter by type">

@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import { Picture, Image } from 'astro:assets';
 import { SITE } from '../../lib/constants';
+import { formatDate } from '../../lib/utils';
 
 const devices = await getCollection('devices');
 // Manual `order` first (ascending), everything else after it, newest first.
@@ -24,6 +25,7 @@ const deviceFilters = devices.map((device) => ({
   count: photos.filter((p) => p.data.device === device.id).length,
 }));
 const deviceById = new Map(deviceFilters.map((d) => [d.id, d]));
+const visibleDevices = deviceFilters.filter((d) => d.count > 0);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,12 +38,12 @@ const jsonLd = {
 
 <BaseLayout
   title="Photography"
-  description="Photography and digital art by Chandan Shakya, shot on a Samsung Galaxy S23 Ultra and created with digital tools."
+  description="Photography by Chandan Shakya, shot on a Canon SX210 IS."
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <PageHead
     title="Photography"
-    meta={`${photos.length} ${photos.length === 1 ? 'item' : 'items'} · ${devices.length} ${devices.length === 1 ? 'device' : 'devices'}`}
+    meta={`${photos.length} ${photos.length === 1 ? 'item' : 'items'} · ${visibleDevices.length} ${visibleDevices.length === 1 ? 'device' : 'devices'}`}
   />
 
   <div class="toolbar">
@@ -49,20 +51,24 @@ const jsonLd = {
       <button type="button" class="filter-btn" data-kind-filter="all" aria-pressed="true">
         All <span class="count">{photos.length}</span>
       </button>
-      <button type="button" class="filter-btn" data-kind-filter="photo" aria-pressed="false">
-        Photos <span class="count">{photoCount}</span>
-      </button>
-      <button type="button" class="filter-btn" data-kind-filter="digital-art" aria-pressed="false">
-        Art <span class="count">{artCount}</span>
-      </button>
+      {photoCount > 0 && (
+        <button type="button" class="filter-btn" data-kind-filter="photo" aria-pressed="false">
+          Photos <span class="count">{photoCount}</span>
+        </button>
+      )}
+      {artCount > 0 && (
+        <button type="button" class="filter-btn" data-kind-filter="digital-art" aria-pressed="false">
+          Art <span class="count">{artCount}</span>
+        </button>
+      )}
     </div>
 
-    {deviceFilters.length > 1 && (
+    {visibleDevices.length > 1 && (
       <label class="shot-on">
         Shot on
         <select id="device-select" aria-label="Filter by device">
           <option value="all">All devices ({photos.length})</option>
-          {deviceFilters.map((device) => (
+          {visibleDevices.map((device) => (
             <option value={device.id}>{device.name} ({device.count})</option>
           ))}
         </select>
@@ -90,7 +96,7 @@ const jsonLd = {
             widths={[400, 800, 1200, 1600]}
             quality={80}
             sizes="(min-width: 720px) 400px, 100vw"
-            alt={photo.data.title}
+            alt={photo.data.caption ?? photo.data.title}
             loading="eager"
             fetchpriority={index < 2 ? 'high' : undefined}
             decoding="async"
@@ -114,7 +120,7 @@ const jsonLd = {
               )}
               <span>{deviceById.get(photo.data.device)?.name ?? photo.data.device}</span>
               {photo.data.location && <span class="loc">{photo.data.location}</span>}
-              <span class="pdate"><time datetime={photo.data.date.toISOString()}>{photo.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time></span>
+              <span class="pdate"><time datetime={photo.data.date.toISOString()}>{formatDate(photo.data.date)}</time></span>
             </span>
             {photo.data.caption && <span class="caption">{photo.data.caption}</span>}
           </figcaption>

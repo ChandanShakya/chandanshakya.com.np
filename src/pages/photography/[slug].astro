@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
 import { SITE } from '../../lib/constants';
@@ -17,6 +17,7 @@ const { Content } = await render(photo);
 const deviceName = (await getCollection('devices')).find((d) => d.id === device)?.data.name ?? device;
 const description = caption ?? `${title}${location ? ` — ${location}` : ''}, ${kind === 'photo' ? 'shot' : 'made'} on ${deviceName}.`;
 const url = `${SITE.siteUrl}/photography/${photo.id}/`;
+const ogImage = await getImage({ src: image, width: 1200, format: 'jpeg' });
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -39,7 +40,7 @@ const breadcrumb = {
 };
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={ogImage.src}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <article>
@@ -55,7 +56,7 @@ const breadcrumb = {
         widths={[640, 960, 1280, 1920]}
         quality={82}
         sizes="(min-width: 704px) 704px, 100vw"
-        alt={title}
+        alt={caption ?? title}
         loading="eager"
         fetchpriority="high"
         style={`aspect-ratio: ${image.width} / ${image.height};`}
