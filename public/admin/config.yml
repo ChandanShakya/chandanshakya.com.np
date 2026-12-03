@@ -36,7 +36,9 @@ collections:
       - { name: description, label: Description, widget: text }
       - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
       - { name: updated, label: Updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }
-      - { name: category, label: Category, widget: string }
+      - { name: category, label: Category (stack, comma-separated), widget: string }
+      - { name: group, label: Group, widget: select, required: false, options: ["Web Apps", "Tools & CLI", "Mobile", "Themes & Config", "Experiments"] }
+      - { name: featured, label: Featured on homepage, widget: boolean, required: false }
       - { name: link, label: Link, widget: string }
       - name: live
         label: Live links

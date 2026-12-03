@@ -51,6 +51,7 @@ const breadcrumb = {
     </p>
     <div class="prose">
       <p>{description}</p>
+      <slot />
     </div>
     {live && live.length > 0 && (
       <p>

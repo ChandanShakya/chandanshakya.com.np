@@ -29,6 +29,13 @@ const projects = defineCollection({
       z.coerce.date().optional()
     ),
     category: z.string(),
+    // Controlled taxonomy for the projects filter; `category` stays as the
+    // free-text stack display string.
+    group: z.preprocess(
+      (v) => (v === '' || v === null ? undefined : v),
+      z.enum(['Web Apps', 'Tools & CLI', 'Mobile', 'Themes & Config', 'Experiments']).optional()
+    ),
+    featured: z.boolean().nullish().transform((v) => v ?? false),
     link: z.string(),
     live: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
     client: z.string(),

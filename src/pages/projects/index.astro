@@ -23,9 +23,8 @@ const jsonLd = {
   },
 };
 
-const categories = [...new Set(
-  projects.map((p) => p.data.category.split(',')[0].trim())
-)].sort();
+const GROUP_ORDER = ['Web Apps', 'Tools & CLI', 'Mobile', 'Themes & Config', 'Experiments'];
+const groups = GROUP_ORDER.filter((g) => projects.some((p) => p.data.group === g));
 
 function fmtCommits(n: number): string {
   return `${n.toLocaleString('en-US')} ${n === 1 ? 'commit' : 'commits'}`;
@@ -34,26 +33,28 @@ function fmtCommits(n: number): string {
 
 <BaseLayout title="Projects" description="Projects by Chandan Shakya — Laravel and Livewire web apps, including the NCCS Software Suite, student management systems, and open-source tools.">
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <PageHead title="Projects" meta={`${projects.length} projects · ${categories.length} categories`} />
+  <PageHead title="Projects" meta={`${projects.length} projects · ${groups.length} groups`} />
 
-  <div class="filter-row" id="filter-tabs" role="group" aria-label="Filter projects by category">
+  <div class="filter-row" id="filter-tabs" role="group" aria-label="Filter projects by group">
     <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-    {categories.map((cat) => (
-      <button type="button" class="filter-btn" data-filter={cat} aria-pressed="false">{cat}</button>
+    {groups.map((group) => (
+      <button type="button" class="filter-btn" data-filter={group} aria-pressed="false">{group}</button>
     ))}
   </div>
 
   <ul class="plain" id="projects-list">
     {projects.map((project) => (
-      <li data-categories={project.data.category}>
+      <li data-group={project.data.group ?? ''}>
         <a href={`/projects/${project.id}/`}>{project.data.title}</a>
-        <span class="meta">{' '}— {project.data.category}</span>
-        <span class="commit-badge">{fmtCommits(project.data.commits || 0)}</span>
+        <span class="meta">{' '}— {project.data.category} · {project.data.date.getFullYear()}</span>
+        {(project.data.commits || 0) >= 25 && (
+          <span class="commit-badge">{fmtCommits(project.data.commits || 0)}</span>
+        )}
       </li>
     ))}
   </ul>
 
-  <p id="no-results" class="meta" hidden>No projects found in this category.</p>
+  <p id="no-results" class="meta" hidden>No projects found in this group.</p>
 
   <script is:inline>
     (function () {
@@ -68,8 +69,7 @@ function fmtCommits(n: number): string {
           });
           var visible = 0;
           items.forEach(function (item) {
-            var cats = (item.getAttribute('data-categories') || '').split(',').map(function (c) { return c.trim().toLowerCase(); });
-            var show = filter === 'all' || cats.indexOf(filter.toLowerCase().trim()) !== -1;
+            var show = filter === 'all' || item.getAttribute('data-group') === filter;
             item.hidden = !show;
             if (show) visible++;
           });

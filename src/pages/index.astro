@@ -13,8 +13,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const allProjects = sortDesc(await getCollection('projects'), (p) => p.data.commits || 0);
-const featured = allProjects.slice(0, 6);
-const liveProjects = allProjects.filter((p) => p.data.live?.length);
+const flagged = allProjects.filter((p) => p.data.featured);
+const featured = flagged.length > 0 ? flagged : allProjects.slice(0, 6);
+const featuredIds = new Set(featured.map((p) => p.id));
+const liveProjects = allProjects.filter((p) => p.data.live?.length && !featuredIds.has(p.id));
 const latestPosts = sortDesc(await getCollection('blog'), (post) => post.data.date.valueOf()).slice(0, 3);
 const chartData = allProjects.map((p) => ({
   id: p.id,
@@ -77,13 +79,15 @@ const jsonLd = {
 
   <section>
     <h2>Featured projects</h2>
-    <p class="meta">Top projects by commit activity</p>
+    <p class="meta">{flagged.length > 0 ? 'Selected work' : 'Top projects by commit activity'}</p>
     <ul class="plain">
       {featured.map((project) => (
         <li>
           <a href={`/projects/${project.id}/`}>{project.data.title}</a>
-          <span class="meta">{' '}— {project.data.category}</span>
-          <span class="commit-badge">{fmtCommits(project.data.commits || 0)}</span>
+          <span class="meta">{' '}— {project.data.category} · {project.data.date.getFullYear()}</span>
+          {(project.data.commits || 0) >= 25 && (
+            <span class="commit-badge">{fmtCommits(project.data.commits || 0)}</span>
+          )}
         </li>
       ))}
     </ul>
@@ -101,7 +105,7 @@ const jsonLd = {
           {liveProjects.map((project) => (
             <li>
               <a href={`/projects/${project.id}/`}>{project.data.title}</a>
-              <span class="meta">{' '}— {project.data.category}</span>
+              <span class="meta">{' '}— {project.data.category} · {project.data.date.getFullYear()}</span>
               {project.data.live?.map((l) => (
                 <span class="commit-badge"><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></span>
               ))}
