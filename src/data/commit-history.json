@@ -1,22 +1,6 @@
 {
-  "generatedAt": "2026-12-06T08:36:52.271Z",
+  "generatedAt": "2026-12-07T09:31:37.678Z",
   "weeks": [
-    {
-      "week": 1763856000,
-      "total": 15,
-      "repos": {
-        "nccs-sms-bachelors": 9,
-        "nccs-cas": 6
-      }
-    },
-    {
-      "week": 1764460800,
-      "total": 42,
-      "repos": {
-        "nccs-sms-bachelors": 6,
-        "nccs-cas": 36
-      }
-    },
     {
       "week": 1765065600,
       "total": 44,
@@ -84,9 +68,10 @@
     },
     {
       "week": 1769904000,
-      "total": 97,
+      "total": 101,
       "repos": {
         "nccs-sms-bachelors": 40,
+        "goldmandu": 4,
         "nccs-cas": 57
       }
     },
@@ -135,35 +120,39 @@
     },
     {
       "week": 1774137600,
-      "total": 19,
+      "total": 33,
       "repos": {
         "nccs-sms-bachelors": 13,
+        "goldmandu": 14,
         "nccs-cas": 6
       }
     },
     {
       "week": 1774742400,
-      "total": 32,
+      "total": 38,
       "repos": {
         "nccs-sms-bachelors": 23,
+        "goldmandu": 6,
         "nccs-cas": 9
       }
     },
     {
       "week": 1775347200,
-      "total": 29,
+      "total": 35,
       "repos": {
         "nccs-sms-bachelors": 8,
+        "goldmandu": 6,
         "nccs-cas": 20,
         "nccs-bruno-student-api": 1
       }
     },
     {
       "week": 1775952000,
-      "total": 12,
+      "total": 14,
       "repos": {
         "nvim": 3,
         "nccs-sms-bachelors": 6,
+        "goldmandu": 2,
         "nccs-cas": 3
       }
     },
@@ -230,9 +219,10 @@
     },
     {
       "week": 1780790400,
-      "total": 27,
+      "total": 28,
       "repos": {
         "nccs-sms-bachelors": 16,
+        "goldmandu": 1,
         "nccs-cas": 11
       }
     },
@@ -266,9 +256,10 @@
     },
     {
       "week": 1783209600,
-      "total": 25,
+      "total": 26,
       "repos": {
-        "nccs-cas": 25
+        "nccs-cas": 25,
+        "nccs-clinic-plus": 1
       }
     },
     {
@@ -343,9 +334,10 @@
     },
     {
       "week": 1789257600,
-      "total": 49,
+      "total": 71,
       "repos": {
         "nccs-sms-bachelors": 11,
+        "goldmandu": 22,
         "nccs-cas": 7,
         "pixel8": 7,
         "fuellog": 24
@@ -353,35 +345,39 @@
     },
     {
       "week": 1789862400,
-      "total": 22,
+      "total": 35,
       "repos": {
         "nccs-sms-bachelors": 19,
+        "goldmandu": 13,
         "nccs-cas": 3
       }
     },
     {
       "week": 1790467200,
-      "total": 59,
+      "total": 71,
       "repos": {
         "nccs-sms-bachelors": 34,
+        "goldmandu": 12,
         "nccs-cas": 8,
         "family-tree": 17
       }
     },
     {
       "week": 1791072000,
-      "total": 29,
+      "total": 36,
       "repos": {
         "nccs-sms-bachelors": 13,
+        "goldmandu": 7,
         "nccs-cas": 15,
         "mary-ui-starter-kit": 1
       }
     },
     {
       "week": 1791676800,
-      "total": 42,
+      "total": 49,
       "repos": {
         "nccs-sms-bachelors": 18,
+        "goldmandu": 7,
         "nccs-cas": 8,
         "nepali-type": 9,
         "opencode-config": 6,
@@ -390,16 +386,18 @@
     },
     {
       "week": 1792281600,
-      "total": 3,
+      "total": 12,
       "repos": {
+        "goldmandu": 9,
         "stardew-farm-planner": 3
       }
     },
     {
       "week": 1792886400,
-      "total": 49,
+      "total": 62,
       "repos": {
         "nccs-sms-bachelors": 7,
+        "goldmandu": 13,
         "nccs-cas": 18,
         "nepali-type": 18,
         "anydesk-legacy-debian": 1,
@@ -409,38 +407,56 @@
     },
     {
       "week": 1793491200,
-      "total": 32,
+      "total": 44,
       "repos": {
         "nccs-sms-bachelors": 17,
+        "goldmandu": 12,
         "nccs-cas": 14,
         "mary-ui-starter-kit": 1
       }
     },
     {
+      "week": 1794096000,
+      "total": 12,
+      "repos": {
+        "goldmandu": 12
+      }
+    },
+    {
       "week": 1794700800,
-      "total": 29,
+      "total": 42,
       "repos": {
         "nccs-sms-bachelors": 10,
+        "goldmandu": 13,
         "nccs-cas": 19
       }
     },
     {
       "week": 1795305600,
-      "total": 14,
+      "total": 27,
       "repos": {
         "nccs-sms-bachelors": 3,
+        "goldmandu": 13,
         "nccs-cas": 10,
         "gitpass": 1
       }
     },
     {
       "week": 1795910400,
-      "total": 20,
+      "total": 29,
       "repos": {
         "nccs-sms-bachelors": 4,
+        "goldmandu": 9,
         "nccs-cas": 5,
         "metalhub-astro": 5,
         "dotfiles": 6
+      }
+    },
+    {
+      "week": 1796515200,
+      "total": 2,
+      "repos": {
+        "goldmandu": 2
       }
     }
   ]
