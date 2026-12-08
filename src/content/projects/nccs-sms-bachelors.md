@@ -6,7 +6,7 @@ category: "PHP, Laravel"
 group: "Web Apps"
 link: "https://github.com/NCCSSoftware/sms-bachelors"
 client: "NCCS"
-commits: 2074
+commits: 2077
 live:
   - label: "Live site"
     url: "https://portal.nccs.edu.np:85/"

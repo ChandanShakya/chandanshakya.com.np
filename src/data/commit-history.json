@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T09:31:37.678Z",
+  "generatedAt": "2026-12-08T11:43:53.358Z",
   "weeks": [
     {
       "week": 1765065600,
@@ -454,9 +454,11 @@
     },
     {
       "week": 1796515200,
-      "total": 2,
+      "total": 12,
       "repos": {
-        "goldmandu": 2
+        "nccs-sms-bachelors": 3,
+        "goldmandu": 3,
+        "nccs-cas": 6
       }
     }
   ]
