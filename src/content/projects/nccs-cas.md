@@ -6,7 +6,7 @@ category: "PHP, Laravel"
 group: "Web Apps"
 link: "https://github.com/NCCSSoftware/cas"
 client: "NCCS"
-commits: 2423
+commits: 2429
 live:
   - label: "Chandol"
     url: "https://portal.nccs.edu.np/"
