@@ -6,7 +6,7 @@ category: "Astro, Web Development"
 group: "Web Apps"
 link: "https://github.com/ChandanShakya/skillpromotionfee"
 client: "Public"
-commits: 1
+commits: 25
 live:
   - label: "Live site"
     url: "https://skillpromotionfee.chandanshakya.com.np"

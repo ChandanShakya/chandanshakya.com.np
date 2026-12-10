@@ -6,7 +6,7 @@ category: "Kotlin, Android"
 group: "Mobile"
 link: "https://github.com/ChandanShakya/FuelLog"
 client: "Public"
-commits: 138
+commits: 139
 live:
   - label: "Live site"
     url: "https://fuellog.chandanshakya.com.np"
