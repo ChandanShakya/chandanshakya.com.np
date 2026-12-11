@@ -6,7 +6,7 @@ category: "PHP, Docker"
 group: "Tools & CLI"
 link: "https://github.com/ChandanShakya/phpMyAdmin-MySQL-Docker"
 client: "Public"
-commits: 9
+commits: 10
 ---
 
 A Docker Compose setup for local LAMP development — Apache, MySQL, PHP and phpMyAdmin in one command, as an alternative to XAMPP. Put your files in the `src` folder and they show up on localhost:8080; phpMyAdmin runs on port 5000.
