@@ -1,14 +1,6 @@
 {
-  "generatedAt": "2026-12-12T15:30:14.264Z",
+  "generatedAt": "2026-12-13T14:13:02.468Z",
   "weeks": [
-    {
-      "week": 1765065600,
-      "total": 44,
-      "repos": {
-        "nccs-sms-bachelors": 13,
-        "nccs-cas": 31
-      }
-    },
     {
       "week": 1765670400,
       "total": 75,
@@ -463,6 +455,13 @@
         "nccs-cas": 11,
         "stardew-farm-planner": 1,
         "fuellog": 1
+      }
+    },
+    {
+      "week": 1797120000,
+      "total": 1,
+      "repos": {
+        "goldmandu": 1
       }
     }
   ]
