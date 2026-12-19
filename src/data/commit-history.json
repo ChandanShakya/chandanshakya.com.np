@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:19:33.820Z",
+  "generatedAt": "2026-12-19T06:00:18.774Z",
   "weeks": [
     {
       "week": 1765670400,
@@ -459,9 +459,9 @@
     },
     {
       "week": 1797120000,
-      "total": 9,
+      "total": 16,
       "repos": {
-        "nccs-cas": 5,
+        "nccs-cas": 12,
         "goldmandu": 4
       }
     }
