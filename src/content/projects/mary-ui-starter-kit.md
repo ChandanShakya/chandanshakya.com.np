@@ -7,7 +7,7 @@ group: "Tools & CLI"
 featured: true
 link: "https://github.com/ChandanShakya/mary-ui-starter-kit"
 client: "Public"
-commits: 56
+commits: 58
 ---
 
 A Laravel starter kit I put together so I don't have to rebuild the same base for every project. It combines Laravel Volt with Mary UI components and ships with a complete auth flow — registration, login, email verification, password recovery — plus roles and permissions through Spatie's Laravel Permission, and a small admin panel for managing users and roles.
