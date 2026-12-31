@@ -6,7 +6,7 @@ category: "Kotlin, scraping"
 group: "Mobile"
 link: "https://github.com/ChandanShakya/goldmandu"
 client: "Public"
-commits: 889
+commits: 890
 live:
   - label: "Live site"
     url: "https://goldmandu.chandanshakya.com.np"
